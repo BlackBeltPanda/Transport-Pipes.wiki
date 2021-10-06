@@ -1,5 +1,7 @@
 TransportPipes provides a lightweight API for duct creation / destruction, putting items inside them and so on. Let me know if you need any API extensions.
 
+## Methods
+
 ```Java
 //Builds a duct at the given location. Pass "pipe" as baseDuctTypeName and one of "white", "blue", "red", "yellow", "green", "black", "golden", "iron", "ice", "void", "extraction" or "crafting as ductTypeName.
 //The rest should be self-explanatory.
@@ -40,4 +42,20 @@ TransportPipesAPI.getInstance()#getRegisteredContainers(World world)
 
 //Gets the TransportPipesContainer at the given Location or Null if there is not TransportPipesContainer there
 TransportPipesAPI.getInstance()#getContainerAtLocation(Location location)
+```
+
+## Events
+
+```
+DuctBreakEvent - Called when a Duct is broken
+DuctPlaceEvent - Called with a Duct is placed
+DuctExtractEvent - Called when an item is extracted from a Container (Cancellable)
+DuctInsertEvent - Called when an item is inserted into a Container (Cancellable)
+ContainerUpdateEvent - Called when a container block is added or removed as a TransportPipesContainer
+```
+
+## Interfaces
+
+```
+TransportPipesContainer - Allows you to create your own TransportPipesContainer instance which you can use to override the extractItem and insertItem methods
 ```
